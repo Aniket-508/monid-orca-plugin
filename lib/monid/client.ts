@@ -1,21 +1,24 @@
-// Vendored Monid API client. Duplicated intentionally in monid-paseo and monid-orca.
+// Vendored Monid client. Duplicated intentionally in monid-paseo and monid-orca.
+//
+// Transport (mirrors hermes-monid-plugin's core.py):
+//   - Monid CLI (@monid-ai/cli): free reads (balance, runs list, runs get, inspect, discover)
+//     and quote/price checks. Never `monid run` — the spend guard owns running.
+//   - Monid hosted MCP (https://mcp.monid.ai/v1, OAuth): agent-facing tools.
 
 export interface MonidConfig {
-  baseUrl: string;
+  baseUrl: string; // api.monid.ai / mcp.monid.ai
   token?: string;
 }
 
 export class MonidClient {
   constructor(private config: MonidConfig) {}
 
-  // TODO: implement once Monid's REST endpoints are confirmed:
-  //   GET  /models        -> pricing + model catalog
-  //   POST /quotes        -> create quote
-  //   POST /quotes/:id/approve
-  //   POST /runs          -> start a run against an approved quote
-  //   GET  /runs/:id      -> run status + spend
-  //   GET  /balance       -> available/pending + windows
-  //   GET  /usage         -> metered usage
-  //
-  // Fallback: if Monid is MCP-only today, speak MCP over streamable HTTP here.
+  // TODO:
+  //   quote(task): Promise<Quote>        -> `monid` CLI quote + price estimate (free)
+  //   plan(task): Promise<Quote>         -> `monid plan` (free)
+  //   balance(): Promise<Balance>        -> `monid balance`
+  //   runs(): Promise<Run[]>             -> `monid runs list`
+  //   runStatus(id): Promise<Run>        -> `monid runs get <id>`
+  //   discover()/inspect(tool): Promise  -> `monid discover` / `monid inspect` (free)
+  //   stopRun(id): Promise<void>         -> `monid runs stop <id>` (only on user click)
 }
