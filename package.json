@@ -1,0 +1,9 @@
+{
+  "name": "monid-orca",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monid plugin for Orca: quotes, spend guard, and model comparison.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

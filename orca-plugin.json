@@ -1,0 +1,26 @@
+{
+  "id": "monid",
+  "name": "Monid",
+  "description": "Quotes, spend guard, and model comparison for your coding agents.",
+  "execution": "trusted-worker",
+  "main": "worker/main.ts",
+  "pluginApi": 1,
+  "engines": { "orca": ">=1.4.291" },
+  "contributes": {
+    "panels": [
+      {
+        "id": "monid",
+        "title": "Monid",
+        "icon": "zap",
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "secrets:own" },
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" }
+  ]
+}
