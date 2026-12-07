@@ -1,5 +1,11 @@
 # monid-orca
 
+## 0.1.1
+
+### Patch Changes
+
+- c0b6a40: Links and the manifest's repository point at the renamed `monid-orca-plugin` repository, and each release now sets the plugin version Orca reads from `orca-plugin.json`.
+
 ## 0.1.0
 
 ### Minor Changes
