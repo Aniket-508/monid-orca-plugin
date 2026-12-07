@@ -1,26 +1,133 @@
 {
+  "manifestVersion": 2,
   "id": "monid",
   "name": "Monid",
-  "description": "Quotes, spend guard, and model comparison for your coding agents.",
+  "version": "0.1.0",
+  "description": "Quote cards, a spend guard, Flow boards, Studio model comparison and a balance chip for Monid's pay-per-call tool catalog, for the agents Orca runs.",
+  "author": {
+    "name": "Aniket-508"
+  },
+  "repository": "https://github.com/Aniket-508/monid-orca",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
   "execution": "trusted-worker",
-  "main": "worker/main.ts",
   "pluginApi": 1,
-  "engines": { "orca": ">=1.4.291" },
+  "main": "worker/main.ts",
   "contributes": {
     "panels": [
       {
         "id": "monid",
         "title": "Monid",
         "icon": "zap",
-        "entry": "panel/index.html",
-        "ui": "html",
-        "whenHidden": "keep"
+        "entry": "panel/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "monid.balance",
+        "title": "Monid: Show balance"
+      },
+      {
+        "id": "monid.confirmLatest",
+        "title": "Monid: Run the latest open quote"
+      },
+      {
+        "id": "monid.cancelLatest",
+        "title": "Monid: Cancel the latest open quote"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "balance",
+        "text": "Monid",
+        "icon": "zap",
+        "tooltip": "Monid balance",
+        "command": "monid.balance"
+      }
+    ],
+    "hooks": [
+      {
+        "event": "agent.tool.before",
+        "onError": "deny"
+      },
+      {
+        "event": "agent.tool.after"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "hideAmounts",
+        "title": "Hide amounts",
+        "description": "Mask prices, balances and spend in the panel and status bar, for screen sharing.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "cliPath",
+        "title": "Monid CLI path",
+        "description": "Absolute path to the monid executable. Leave empty to find it on PATH and the usual npm, Volta, Bun and Homebrew folders.",
+        "type": "string",
+        "default": "",
+        "placeholder": "/usr/local/bin/monid"
+      },
+      {
+        "key": "agent",
+        "title": "Agent for Flow and Studio",
+        "description": "The agent Orca starts to plan and run Flow and Studio boards. Orca's spend guard can refuse tool calls for Claude Code only; other agents just report them.",
+        "type": "string",
+        "default": "claude",
+        "enum": [
+          "claude",
+          "codex",
+          "gemini",
+          "opencode",
+          "cursor"
+        ],
+        "enumLabels": [
+          "Claude Code",
+          "Codex",
+          "Gemini",
+          "OpenCode",
+          "Cursor"
+        ]
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "monid",
+        "url": "https://mcp.monid.ai/v1"
       }
     ]
   },
   "capabilities": [
-    { "kind": "secrets:own" },
-    { "kind": "storage:own" },
-    { "kind": "notifications:show" }
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "terminal:send"
+    }
   ]
 }
