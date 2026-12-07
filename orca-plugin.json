@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "monid",
   "name": "Monid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Quote cards, a spend guard, Flow boards, Studio model comparison and a balance chip for Monid's pay-per-call tool catalog, for the agents Orca runs.",
   "author": {
     "name": "Aniket-508"
