@@ -12,7 +12,7 @@
     "check": "orca plugin check .",
     "validate": "orca plugin validate .",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && node scripts/sync-version.mjs",
     "release": "changeset tag"
   },
   "devDependencies": {

@@ -13,12 +13,13 @@ Every paid [Monid](https://monid.ai/tools) run your agents make in Orca waits fo
    monid keys add -k <your-api-key> -l main
    ```
 
-2. Load the plugin from a checkout and approve the access Orca lists:
+2. Install the plugin and approve the access Orca lists. [Open in Orca](https://orca.dev/plugins/aniket-508.monid?catalog=community), or from a terminal:
 
    ```sh
-   git clone https://github.com/Aniket-508/monid-orca-plugin
-   orca plugin dev load "$PWD/monid-orca-plugin"
+   orca plugin install Aniket-508/monid-orca-plugin
    ```
+
+   Orca installs the newest version tag and asks you to approve before anything runs. To work on a checkout instead, use `orca plugin dev load /path/to/monid-orca-plugin`.
 
 3. Open **Monid** from the right sidebar.
 
