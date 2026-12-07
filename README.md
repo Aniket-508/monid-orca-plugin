@@ -16,8 +16,8 @@ Every paid [Monid](https://monid.ai/tools) run your agents make in Orca waits fo
 2. Load the plugin from a checkout and approve the access Orca lists:
 
    ```sh
-   git clone https://github.com/Aniket-508/monid-orca
-   orca plugin dev load "$PWD/monid-orca"
+   git clone https://github.com/Aniket-508/monid-orca-plugin
+   orca plugin dev load "$PWD/monid-orca-plugin"
    ```
 
 3. Open **Monid** from the right sidebar.

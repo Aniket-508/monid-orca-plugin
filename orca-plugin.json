@@ -7,7 +7,7 @@
   "author": {
     "name": "Aniket-508"
   },
-  "repository": "https://github.com/Aniket-508/monid-orca",
+  "repository": "https://github.com/Aniket-508/monid-orca-plugin",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.276"

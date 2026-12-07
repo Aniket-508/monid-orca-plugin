@@ -4,7 +4,7 @@ When an agent tries a paid run without a confirmed quote, the plugin stops it an
 
 ## Setup
 
-Requires Orca 1.4.276 or later with plugins turned on, and the Monid CLI on the Orca host with a workspace API key added in your own terminal (`monid keys add`). The panel never asks for the key, and the plugin does not install the CLI. Flow and Studio start the agent chosen in the plugin's settings (Claude Code by default) in your focused workspace; it must be signed in. See the [setup guide](https://github.com/Aniket-508/monid-orca#install).
+Requires Orca 1.4.276 or later with plugins turned on, and the Monid CLI on the Orca host with a workspace API key added in your own terminal (`monid keys add`). The panel never asks for the key, and the plugin does not install the CLI. Flow and Studio start the agent chosen in the plugin's settings (Claude Code by default) in your focused workspace; it must be signed in. See the [setup guide](https://github.com/Aniket-508/monid-orca-plugin#install).
 
 ## Data and charges
 
