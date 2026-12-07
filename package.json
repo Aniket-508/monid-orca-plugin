@@ -1,9 +1,23 @@
 {
   "name": "monid-orca",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "Monid plugin for Orca: quotes, spend guard, and model comparison.",
+  "type": "module",
+  "description": "Quote, guard and approve Monid runs for the agents Orca runs.",
+  "license": "MIT",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "types": "orca plugin types .",
+    "typecheck": "tsc -p .",
+    "test": "orca plugin test .",
+    "check": "orca plugin check .",
+    "validate": "orca plugin validate .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset tag"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
   }
 }

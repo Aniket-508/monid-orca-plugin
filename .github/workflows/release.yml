@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The type check and tests need the Orca CLI (`orca plugin types`, `orca plugin test`), which
+      # CI runners do not have: run `npm run typecheck`, `npm test` and `npm run check` locally first.
+      #
+      # With pending changesets this opens or updates a "Version Packages" PR that bumps
+      # package.json and CHANGELOG.md. Merging that PR runs `changeset tag`, which tags vX.Y.Z,
+      # and the action publishes a GitHub release from the changelog entry.
+      - uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          publish: npm run release
+          title: "chore(release): version packages"
+          commit: "chore(release): version packages"
+          createGithubReleases: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
